@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050712">
+  <title>لوحة الإدارة | مكتبة كلية التربية الأساسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="admin">
+  <a class="skip-link" href="#admin-main">انتقال إلى لوحة التحكم</a>
+
+  <!-- نفس الخلفية ثلاثية الأبعاد الموحدة مع واجهة الزبون -->
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong id="admin-library-name">مكتبة كلية التربية الأساسية</strong>
+            <span>لوحة إدارة الطلبات</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="تنقل الإدارة">
+          <a class="nav-link" href="index.html">واجهة الزبون</a>
+          <button class="btn-ghost" type="button" data-theme-toggle aria-pressed="false" style="min-height:38px;padding:6px 14px;">☀️ الوضع الفاتح</button>
+          <button id="open-settings-btn" class="btn-ghost" type="button" hidden style="min-height:38px;padding:6px 14px;">إعدادات الواتساب</button>
+          <button id="logout-btn" class="btn-danger" type="button" hidden style="min-height:38px;padding:6px 14px;">تسجيل الخروج</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="admin-main" class="admin-shell">
+      <div id="mode-banner" class="notice-strip" role="status" aria-live="polite">
+        جارٍ التحقق من حالة الاتصال…
+      </div>
+
+      <!-- بطاقة تسجيل دخول الأدمن -->
+      <section id="auth-section" class="card auth-card" aria-labelledby="auth-title">
+        <span class="card-kicker">منطقة محمية</span>
+        <h1 id="auth-title" style="font-size:26px;margin-top:6px;">دخول أبو المكتبة</h1>
+        <p class="meta-line" style="margin:6px 0 18px;">أدخل بيانات حساب الإدارة للوصول إلى الطلبات والملفات.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="admin-email">البريد الإلكتروني</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" spellcheck="false" required placeholder="library@college.edu…">
+          </div>
+          <div class="field">
+            <label for="admin-password">كلمة المرور</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••…">
+          </div>
+          <button id="login-btn" class="btn-secondary" type="submit">دخول لوحة الإدارة</button>
+        </form>
+
+        <div id="login-status" class="status-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- لوحة إدارة الطلبات -->
+      <section id="dashboard-section" hidden aria-labelledby="dash-title">
+        <div class="card-head" style="margin-bottom:16px;">
+          <div>
+            <span class="card-kicker">إدارة الطباعة الحية</span>
+            <h1 id="dash-title" style="font-size:28px;margin-top:4px;">طلبات الطلبة الواردة</h1>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="refresh-btn" class="btn-ghost" type="button" style="min-height:40px;">تحديث الآن</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>إجمالي الطلبات</span>
+            <strong id="stat-total" class="tabular">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>قيد الانتظار</span>
+            <strong id="stat-pending" class="tabular" style="color:var(--amber);">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>قيد الطباعة</span>
+            <strong id="stat-printing" class="tabular" style="color:#9dc0ff;">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>جاهز للاستلام</span>
+            <strong id="stat-ready" class="tabular" style="color:var(--green);">0</strong>
+          </article>
+        </div>
+
+        <div class="toolbar" role="search" aria-label="تصفية الطلبات">
+          <input id="search-input" type="search" autocomplete="off" placeholder="ابحث بالكود أو الاسم أو الهاتف…">
+          <select id="filter-status" aria-label="تصفية حسب الحالة">
+            <option value="all">كل الحالات</option>
+            <option value="pending">قيد الانتظار</option>
+            <option value="printing">قيد الطباعة</option>
+            <option value="ready">جاهز للاستلام</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+          <select id="filter-dept" aria-label="تصفية حسب القسم">
+            <option value="all">كل الأقسام</option>
+          </select>
+          <button id="clear-filters-btn" class="btn-ghost" type="button" style="min-height:48px;">إعادة ضبط</button>
+        </div>
+
+        <div id="admin-status" class="status-banner" role="status" aria-live="polite" style="margin-bottom:12px;"></div>
+        <div id="orders-grid" class="admin-orders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة تأكيد الحذف (حماية من الحذف العرضي) -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-card">
+      <span class="card-kicker" style="color:var(--coral);">تأكيد الإجراء</span>
+      <h2 id="delete-modal-title" style="margin-top:4px;font-size:20px;">حذف الطلب نهائياً؟</h2>
+      <p id="delete-modal-text" class="meta-line" style="margin-top:8px;">سيتم حذف الطلب وملفه المرفق من التخزين.</p>
+      <div class="modal-actions">
+        <button id="cancel-delete-btn" class="btn-ghost" type="button">تراجع</button>
+        <button id="confirm-delete-btn" class="btn-danger" type="button">نعم، احذف الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إعدادات المكتبة والواتساب -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div class="modal-card">
+      <span class="card-kicker">تخصيص سريع</span>
+      <h2 id="settings-modal-title" style="margin-top:4px;font-size:20px;">إعدادات المكتبة والواتساب</h2>
+      <form id="settings-form" style="margin-top:14px;" novalidate>
+        <div class="field">
+          <label for="setting-name">اسم المكتبة</label>
+          <input id="setting-name" type="text" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="setting-wa">رقم واتساب أبو المكتبة</label>
+          <input id="setting-wa" type="tel" inputmode="tel" maxlength="20" required placeholder="07701234567 أو 9647701234567…">
+        </div>
+        <div id="settings-status" class="status-banner" role="status" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button id="close-settings-btn" class="btn-ghost" type="button">إغلاق</button>
+          <button id="save-settings-btn" class="btn-primary" type="submit">حفظ التغييرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="theme.js?v=6"></script>
+  <script defer src="config.js?v=5"></script>
+  <script defer src="security.js?v=5"></script>
+  <script defer src="supabase-client.js?v=5"></script>
+  <script defer src="scene3d.js?v=12"></script>
+  <script defer src="admin.js?v=5"></script>
+</body>
+</html>

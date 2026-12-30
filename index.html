@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050712">
+  <title>مكتبة كلية التربية الأساسية | مركز الطباعة والملازم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="customer">
+  <a class="skip-link" href="#main-content">انتقال إلى المحتوى</a>
+
+  <!-- خلفية العين التقديمية بتقنية WebGL -->
+  <canvas id="eye-canvas" aria-hidden="true"></canvas>
+
+  <!-- شاشة الدخول الأولى (العين) -->
+  <section id="intro-screen" class="intro-screen" aria-label="شاشة الترحيب">
+    <div class="intro-panel">
+      <span class="intro-kicker" id="intro-brand">مكتبة كلية التربية الأساسية</span>
+      <h1>طباعة ملازمك بدون انتظار</h1>
+      <p>ارفع ملفك أونلاين واستلم كود طلبك خلال ثوانٍ.</p>
+      <div class="intro-actions">
+        <button id="enter-site-btn" class="btn-primary" type="button">الدخول إلى المنصة</button>
+        <a id="intro-wa-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">واتساب المكتبة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخلفية ثلاثية الأبعاد الملونة بعد الدخول -->
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
+
+  <!-- واجهة المنصة الرئيسية -->
+  <div id="app-shell" class="app-shell is-locked">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#main-content">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong id="nav-library-name">مكتبة كلية التربية الأساسية</strong>
+            <span>مركز الطباعة والملازم</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="روابط رئيسية">
+          <a class="nav-link" href="#order-section">طلب جديد</a>
+          <a class="nav-link" href="#tracking-section">تتبع الطلب</a>
+          <a id="nav-wa-btn" class="nav-link" href="#" target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
+          <button class="nav-link btn-ghost" type="button" data-theme-toggle aria-pressed="false" style="min-height:36px;padding:6px 12px;">☀️ الوضع الفاتح</button>
+          <button id="cat-toggle-btn" class="nav-link btn-ghost" type="button" aria-pressed="true" style="min-height:36px;padding:6px 12px;">🐱 إخفاء البزونة</button>
+          <button id="replay-eye-btn" class="nav-link btn-ghost" type="button" style="min-height:36px;padding:6px 12px;">عرض العين</button>
+          <a class="nav-link is-accent" href="admin.html">دخول الإدارة</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="customer-shell">
+      <section class="hero-compact" aria-labelledby="page-title">
+        <span class="eyebrow">خدمة الطلبة والأقسام</span>
+        <h1 id="page-title">ارسل ملفك واستلم جاهز</h1>
+        <p>بدون زحام أو ضياع للملفات. كل تفاصيل طباعتك تصل مباشرة إلى أبو المكتبة.</p>
+      </section>
+
+      <!-- خطوات استخدام مختصرة جداً -->
+      <section class="steps-strip" aria-label="كيف يعمل الموقع">
+        <article class="step-pill">
+          <span class="step-num tabular" aria-hidden="true">1</span>
+          <h2>ارفع الملف</h2>
+          <p>PDF أو Word حتى 15&nbsp;MB.</p>
+        </article>
+        <article class="step-pill">
+          <span class="step-num tabular" aria-hidden="true">2</span>
+          <h2>احفظ الكود</h2>
+          <p>يظهر لك كود تتبع فوري.</p>
+        </article>
+        <article class="step-pill">
+          <span class="step-num tabular" aria-hidden="true">3</span>
+          <h2>استلم أو تواصل</h2>
+          <p>تابع الحالة أو راسلنا واتساب.</p>
+        </article>
+      </section>
+
+      <!-- نموذج إرسال طلب الطباعة -->
+      <section id="order-section" class="card" aria-labelledby="order-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">طلب طباعة جديد</span>
+            <h2 id="order-title">بيانات الطالب والملف</h2>
+          </div>
+          <a id="card-wa-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="min-height:40px;padding:8px 14px;">استفسار واتساب</a>
+        </div>
+
+        <form id="order-form" novalidate>
+          <!-- حقل فخ خفي لمنع البوتات المزعجة -->
+          <div class="hp-trap" aria-hidden="true">
+            <label for="website-url">اترك هذا الحقل فارغاً</label>
+            <input id="website-url" name="website_url" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row-2">
+            <div class="field">
+              <label for="name">الاسم الكامل</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="مثال: علي حسين محمد…">
+            </div>
+            <div class="field">
+              <label for="phone">رقم الهاتف / الواتساب</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="16" required placeholder="07701234567…">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="department">القسم (كلية التربية الأساسية)</label>
+            <select id="department" name="department" autocomplete="off" required></select>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="copies">عدد النسخ</label>
+              <input id="copies" name="copies" class="tabular" type="number" autocomplete="off" value="1" min="1" max="200" step="1" required>
+            </div>
+            <div class="field">
+              <label for="color">الألوان</label>
+              <select id="color" name="color" autocomplete="off">
+                <option value="أسود وأبيض">أسود وأبيض</option>
+                <option value="ملون">ملون</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sides">الطباعة</label>
+              <select id="sides" name="sides" autocomplete="off">
+                <option value="وجه واحد">وجه واحد</option>
+                <option value="وجهين">وجهين</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="binding">التجليد / التدبيس</label>
+              <select id="binding" name="binding" autocomplete="off">
+                <option value="بدون">بدون</option>
+                <option value="تدبيس">تدبيس</option>
+                <option value="سلك حلزوني">سلك حلزوني</option>
+                <option value="تغليف حراري">تغليف حراري</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="file">ملف الطباعة</label>
+            <input class="file-input" id="file" name="file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <div id="file-dropzone" class="file-dropzone" tabindex="0" role="button" aria-label="اسحب ملف الطباعة هنا أو اضغط لاختيار ملف أو الصق بالضغط على Ctrl+V">
+              <label class="file-picker" for="file">
+                <span class="file-picker-icon" aria-hidden="true">↑</span>
+                <span class="file-picker-copy">
+                  <strong id="file-drop-title">اسحب الملف من المجلد وأفلته هنا، أو اضغط للاختيار</strong>
+                  <small id="file-name">يدعم السحب والإفلات أو اللصق (Ctrl+V) • PDF أو Word حتى 15&nbsp;MB</small>
+                </span>
+              </label>
+              <button id="clear-file-btn" class="btn-ghost file-clear-btn" type="button" hidden>إزالة</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">ملاحظات للطباعة <span class="optional">(اختياري)</span></label>
+            <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="مثال: طباعة شريحتين بالورقة، أو من صفحة 5 إلى 30…"></textarea>
+          </div>
+
+          <p class="privacy-note">يُفحص الملف أمنياً قبل الرفع، ولا يطّلع عليه غير إدارة المكتبة لتنفيذ طلبك.</p>
+          <button id="send-btn" class="btn-secondary" type="submit">إرسال طلب الطباعة</button>
+        </form>
+
+        <div id="result" class="status-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- تتبع حالة الطلب -->
+      <section id="tracking-section" class="card" aria-labelledby="tracking-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">متابعة فورية</span>
+            <h2 id="tracking-title">تتبع حالة طلبك</h2>
+          </div>
+        </div>
+
+        <form id="lookup-form" class="lookup-bar" novalidate>
+          <div class="field" style="margin-bottom:0">
+            <label for="lookup-code">كود الطلب</label>
+            <input id="lookup-code" name="code" class="tabular" type="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="LIB-7K9P2…">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="lookup-tail">آخر 4 أرقام من هاتفك</label>
+            <input id="lookup-tail" name="phone_tail" class="tabular" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4567…">
+          </div>
+          <button class="btn-ghost" type="submit" style="min-height:48px;">فحص الحالة</button>
+        </form>
+
+        <div id="lookup-result" class="status-banner" role="status" aria-live="polite" style="margin-bottom:14px;"></div>
+
+        <div id="customer-orders" class="orders-list" aria-live="polite">
+          <p class="meta-line">جارٍ تحميل طلباتك المحفوظة على هذا الجهاز…</p>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span id="footer-copy">مكتبة كلية التربية الأساسية — نظام طباعة محمي ومجاني</span>
+        <a href="admin.html">لوحة تحكم الإدارة</a>
+      </footer>
+    </main>
+  </div>
+
+  <script defer src="theme.js?v=6"></script>
+  <script defer src="config.js?v=5"></script>
+  <script defer src="security.js?v=5"></script>
+  <script defer src="supabase-client.js?v=5"></script>
+  <script defer src="eye.js?v=5"></script>
+  <script defer src="scene3d.js?v=12"></script>
+  <script defer src="app.js?v=6"></script>
+  <script defer src="cat-buddy.js?v=11"></script>
+</body>
+</html>

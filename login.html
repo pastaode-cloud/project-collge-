@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دخول البومة للمكتبة</title>
+<meta name="claude:search" content="Preview of an Arabic library sign-in screen. An owl watches the typing and covers its eyes on the secret code. A sky switch changes day to sunset to night.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+*{box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;--ink:#2b2a33;--card:rgba(255,255,255,.62);--glow:#fff;color:var(--ink);background:#e9e6e1}
+body.dusk{--ink:#fff3e8;--card:rgba(60,28,25,.55);--glow:#ff9a55}
+body.night{--ink:#f1efff;--card:rgba(20,20,28,.62);--glow:#c9b8a8}
+.sky{position:fixed;inset:0;transition:opacity 1.2s;opacity:0}
+.d{background:linear-gradient(160deg,#fbf9f4,#c9c5bf)}
+.s{background:linear-gradient(170deg,#2a1712,#8a4a2c 60%,#1b0f0c)}
+.n{background:linear-gradient(170deg,#1a1818,#050505 70%)}
+body:not(.dusk):not(.night) .d,body.dusk .s,body.night .n{opacity:1}
+.waves{position:fixed;inset:0;width:100%;height:100%;fill:none;stroke:var(--glow);transition:stroke 1.2s;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(12px,-22px) scale(1.04)}}
+main{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:90px 8px 14px}
+#sw{position:absolute;top:14px;left:50%;margin-left:-75px;width:150px;height:66px;border:2px solid #ffffff80;border-radius:40px;padding:0;overflow:hidden;cursor:pointer;background:none;box-shadow:0 0 22px var(--glow)}
+#sw svg{display:block;width:100%;height:100%}
+#sw .a{transition:opacity 1.2s,transform 1.2s}
+.ds,.ns,.moon{opacity:0}
+.dusk .ds,.night .ns,.night .moon{opacity:1}
+.sun{transform:translate(40px,20px)}
+.dusk .sun{transform:translate(75px,44px)}
+.night .sun{transform:translate(90px,85px)}
+.moon{transform:translate(105px,70px)}
+.night .moon{transform:translate(105px,22px)}
+#owl{width:min(42vw,300px);aspect-ratio:4/5;flex:none;display:block}
+form{flex:0 1 320px;min-width:0;background:var(--card);backdrop-filter:blur(14px);border-radius:26px;padding:24px 14px 18px;text-align:center;box-shadow:0 18px 40px #0004;transition:background 1.2s}
+h1{font-size:22px;margin:0}
+p{margin:4px 0 14px;opacity:.8;font-size:14px}
+input{width:100%;font:inherit;text-align:center;color:inherit;background:#8883;border:1px solid #ffffff55;border-radius:14px;padding:12px}
+#go{margin-top:14px;width:100%;font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px;background:#e07a3f;color:#1d0b02;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="sky d"></div><div class="sky s"></div><div class="sky n"></div>
+<svg class="waves" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-20 90C90 180 230 250 420 60" stroke-width="4"/><path d="M-20 105C100 200 240 265 420 80" stroke-width="14" opacity=".18"/>
+<path d="M-20 420C200 450 190 690 420 790" stroke-width="4"/><path d="M-20 450C180 480 180 710 420 830" stroke-width="22" opacity=".15"/>
+</svg>
+<main>
+<button id="sw" type="button" aria-label="تبديل الوضع"><svg viewBox="0 0 150 66" direction="ltr">
+<rect width="150" height="66" fill="#a9c3dc"/><rect class="a ds" width="150" height="66" fill="#b8402a"/><rect class="a ns" width="150" height="66" fill="#11121c"/>
+<g class="a sun"><circle r="13" fill="#fff3c4"/><circle r="19" fill="#ffd27a" opacity=".35"/></g>
+<g class="a moon"><circle r="12" fill="#fdfbf0"/><circle cx="6" cy="-4" r="11" fill="#11121c"/></g>
+<path d="M0 46L28 37L52 46L104 36L150 46V66H0Z" fill="#1c2638" opacity=".55"/>
+</svg></button>
+<form id="f1" novalidate>
+<h1 id="t">مكتبة الكلية</h1>
+<p id="m" aria-live="polite">اكتب رقم هاتفك</p>
+<input id="i" type="tel" inputmode="numeric" maxlength="11" placeholder="07XXXXXXXXX" aria-label="رقم الهاتف">
+<button id="go">التالي</button>
+</form>
+<div id="who" style="flex:none;text-align:center"><div id="say" aria-live="polite" style="background:#fff;color:#2b1a10;border-radius:16px 16px 16px 4px;padding:8px 10px;font-size:14px;font-weight:700;max-width:42vw;width:220px;min-height:3.4em;margin:0 auto;box-shadow:0 6px 18px #0004">هلا بيك! شنو رقمك؟</div>
+<canvas id="owl" role="img" aria-label="بومة المكتبة"></canvas></div>
+</main>
+<script src="three.min.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
